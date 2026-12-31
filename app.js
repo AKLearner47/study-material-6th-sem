@@ -805,6 +805,129 @@ $("submissionSubjects").addEventListener("change", event => {
   renderSubmissionTracker();
 });
 
+
+// ==========================================
+// SHARED PDF INBOX
+// ==========================================
+
+function readSharedInbox() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMaterialInbox", 1);
+
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains("files")) {
+        request.result.createObjectStore("files", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+      }
+    };
+
+    request.onsuccess = () => {
+      const inboxDB = request.result;
+      const transaction = inboxDB.transaction("files", "readonly");
+      const getRequest = transaction.objectStore("files").getAll();
+
+      getRequest.onsuccess = () => {
+        resolve(getRequest.result);
+        inboxDB.close();
+      };
+
+      getRequest.onerror = () => {
+        reject(getRequest.error);
+        inboxDB.close();
+      };
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function clearSharedInbox() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("StudyMaterialInbox", 1);
+
+    request.onsuccess = () => {
+      const inboxDB = request.result;
+      const transaction = inboxDB.transaction("files", "readwrite");
+
+      transaction.objectStore("files").clear();
+
+      transaction.oncomplete = () => {
+        inboxDB.close();
+        resolve();
+      };
+
+      transaction.onerror = () => {
+        inboxDB.close();
+        reject(transaction.error);
+      };
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function processSharedFiles() {
+  const params = new URLSearchParams(location.search);
+
+  if (params.get("shared") !== "1") return;
+
+  history.replaceState({}, "", location.pathname);
+
+  const sharedFiles = await readSharedInbox();
+
+  if (!sharedFiles.length) return;
+
+  const subjectList = Object.entries(SUBJECTS)
+    .map(([key, name], index) => `${index + 1}. ${name} (${key})`)
+    .join("\n");
+
+  const choice = prompt(
+    "Choose the subject for your shared PDF(s):\n\n" +
+    subjectList +
+    "\n\nEnter the subject number:"
+  );
+
+  const index = Number(choice) - 1;
+  const subjects = Object.keys(SUBJECTS);
+
+  if (!choice || !Number.isInteger(index) ||
+      index < 0 || index >= subjects.length) {
+    notify("Shared files are waiting. Try sharing again.");
+    return;
+  }
+
+  const selectedSubject = subjects[index];
+
+  try {
+    for (const item of sharedFiles) {
+      await saveFile({
+        subject: selectedSubject,
+        name: item.name,
+        type: item.type || "application/pdf",
+        size: item.file.size,
+        uploadedAt: new Date().toISOString(),
+        lastOpenedAt: null,
+        blob: item.file
+      });
+    }
+
+    await clearSharedInbox();
+    await refreshFiles();
+
+    renderRecentFiles();
+    renderHomeSearch();
+
+    notify(sharedFiles.length + " PDF(s) saved to " +
+      SUBJECTS[selectedSubject]);
+
+  } catch (error) {
+    console.error("Shared file import failed:", error);
+    notify("Could not import shared PDFs. Please try again.");
+  }
+}
+
 // ==========================================
 // APPLICATION INITIALIZATION
 // ==========================================
@@ -820,6 +943,8 @@ async function initializeApp() {
 
     renderRecentFiles();
     renderHomeSearch();
+
+    await processSharedFiles();
 
     console.log("Study Material App initialized!");
   } catch (error) {
