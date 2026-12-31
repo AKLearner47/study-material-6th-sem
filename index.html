@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+
+  <title>Study Material (6th Sem)</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="top-header">
+    <button class="profile-button" id="profileBtn">AK</button>
+
+    <div class="header-info">
+      <span class="semester-label">6TH SEMESTER</span>
+      <h1>Study Material</h1>
+      <p>Your personal academic library</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME / MATERIALS -->
+
+    <section id="homePage" class="page active">
+
+      <div class="section-heading">
+        <h2>My Subjects</h2>
+        <span>7 Categories</span>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="homeSearch"
+          placeholder="Search all study materials..."
+        >
+      </div>
+
+      <div class="subject-grid" id="subjectGrid">
+
+        <button class="subject-card ac" data-subject="AC">
+          <span class="subject-icon">◈</span>
+          <strong>AC</strong>
+          <small>Analog Circuits</small>
+        </button>
+
+        <button class="subject-card dc" data-subject="DC">
+          <span class="subject-icon">⌁</span>
+          <strong>DC</strong>
+          <small>Digital Communication</small>
+        </button>
+
+        <button class="subject-card dip" data-subject="DIP">
+          <span class="subject-icon">▧</span>
+          <strong>DIP</strong>
+          <small>Digital Image Processing</small>
+        </button>
+
+        <button class="subject-card wsn" data-subject="WSN">
+          <span class="subject-icon">⌁</span>
+          <strong>WSN</strong>
+          <small>Wireless Sensor Networks</small>
+        </button>
+
+        <button class="subject-card bcfv" data-subject="BCFV">
+          <span class="subject-icon">▣</span>
+          <strong>BCFV</strong>
+          <small>Film & Video Editing</small>
+        </button>
+
+        <button class="subject-card mdm" data-subject="MDM">
+          <span class="subject-icon">▤</span>
+          <strong>MDM</strong>
+          <small>MDM</small>
+        </button>
+
+        <button class="subject-card others" data-subject="OTHERS">
+          <span class="subject-icon">▱</span>
+          <strong>OTHER'S</strong>
+          <small>Other materials</small>
+        </button>
+
+      </div>
+
+      <div class="recent-section">
+        <div class="section-heading">
+          <h2>Recently Viewed</h2>
+          <span>History</span>
+        </div>
+
+        <div id="recentFiles" class="empty-state">
+          <span>📚</span>
+          <p>No recently viewed files yet.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SUBJECT PAGE -->
+
+    <section id="subjectPage" class="page">
+
+      <button class="back-button" id="backBtn">
+        ← Back to subjects
+      </button>
+
+      <h2 id="subjectTitle">Subject</h2>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="subjectSearch"
+          placeholder="Search inside this subject..."
+        >
+      </div>
+
+      <div class="upload-area">
+        <input
+          type="file"
+          id="fileInput"
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp"
+          multiple
+          hidden
+        >
+
+        <button class="upload-button" id="uploadBtn">
+          ＋ Upload Study Material
+        </button>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+    </section>
+
+    <!-- SUBMISSION TRACKER -->
+
+    <section id="submissionPage" class="page">
+
+      <h2>Submission Tracker</h2>
+      <p class="page-description">
+        Track your assignments and practical journals.
+      </p>
+
+      <div id="overallProgress"></div>
+      <div id="submissionSubjects"></div>
+
+    </section>
+
+  </main>
+
+  <!-- PROFILE PANEL -->
+
+  <div id="profilePanel" class="profile-panel">
+    <button id="closeProfile" class="close-button">×</button>
+
+    <div class="profile-avatar">AK</div>
+
+    <h2>Abhishek Kemshetti</h2>
+    <p>Semester 6th</p>
+    <p>AGPIT, Solapur</p>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+
+  <nav class="bottom-nav">
+
+    <button class="nav-item active" data-page="homePage">
+      <span>⌂</span>
+      <small>Materials</small>
+    </button>
+
+    <button class="nav-item" data-page="submissionPage">
+      <span>☑</span>
+      <small>Submissions</small>
+    </button>
+
+  </nav>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
