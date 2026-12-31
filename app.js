@@ -764,6 +764,69 @@ $("submissionSubjects").addEventListener("click", event => {
   const subject = button.dataset.subject;
   const type = button.dataset.type;
 
+  
   const data = tracker[subject];
 
-  if 
+  if (!data) return;
+
+  if (action === "edit") {
+    data.editing = true;
+  }
+
+  if (action === "save") {
+    data.editing = false;
+    saveTracker();
+  }
+
+  if (action === "add") {
+    data[type].push({ done: false });
+  }
+
+  if (action === "remove") {
+    if (data[type].length > 0) {
+      data[type].pop();
+    }
+  }
+
+  renderSubmissionTracker();
+});
+
+$("submissionSubjects").addEventListener("change", event => {
+  const checkbox = event.target.closest("[data-task-check]");
+  if (!checkbox) return;
+
+  const subject = checkbox.dataset.subject;
+  const type = checkbox.dataset.type;
+  const index = Number(checkbox.dataset.index);
+
+  tracker[subject][type][index].done = checkbox.checked;
+
+  saveTracker();
+  renderSubmissionTracker();
+});
+
+// ==========================================
+// APPLICATION INITIALIZATION
+// ==========================================
+
+async function initializeApp() {
+  try {
+    tracker = loadTracker();
+
+    await openDatabase();
+    await refreshFiles();
+
+    await requestPersistentStorage();
+
+    renderRecentFiles();
+    renderHomeSearch();
+
+    console.log("Study Material App initialized!");
+  } catch (error) {
+    console.error("Application initialization failed:", error);
+    notify("App initialization failed. Please reload.");
+  }
+}
+
+initializeApp();
+
