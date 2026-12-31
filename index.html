@@ -186,6 +186,21 @@
   </nav>
 
   <script src="app.js"></script>
+  
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(registration => {
+            console.log("Offline system activated!");
+          })
+          .catch(error => {
+            console.error("Service worker error:", error);
+          });
+      });
+    }
+  </script>
+  
 
 </body>
 </html>
