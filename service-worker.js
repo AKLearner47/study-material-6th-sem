@@ -1,11 +1,13 @@
-const CACHE_NAME = "study-material-v1";
+const CACHE_NAME = "study-material-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 // Install and cache the application files
