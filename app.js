@@ -343,7 +343,7 @@ function renderSubjectFiles() {
 
   container.innerHTML = files.map(file => `
     <div class="file-card">
-      <strong>${escapeHTML(file.name)}</strong>
+      <strong>${escapeHTML(file.customName || file.name)}</strong>
 
       <small>Uploaded: ${formatDate(file.uploadedAt)}</small>
       <small>Last opened: ${formatDate(file.lastOpenedAt)}</small>
