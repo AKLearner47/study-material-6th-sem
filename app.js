@@ -357,7 +357,9 @@ function renderSubjectFiles() {
         <button data-download="${file.id}">
           Download
         </button>
-
+<button data-rename="${file.id}">
+  Rename
+</button>
         <button data-delete="${file.id}">
           Delete
         </button>
