@@ -577,7 +577,7 @@ function renderRecentFiles() {
 
   container.innerHTML = recent.map(file => `
     <div class="file-card">
-      <strong>${escapeHTML(file.name)}</strong>
+      <strong>${escapeHTML(file.customName || file.name)}</strong>
       <small>${escapeHTML(file.subject)} · Last opened: ${formatDate(file.lastOpenedAt)}</small>
       <button class="open-file" data-recent-open="${file.id}"
         style="margin-top:10px;padding:9px 15px;border-radius:8px;background:#1d4ed8">
