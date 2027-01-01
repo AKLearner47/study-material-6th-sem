@@ -381,7 +381,7 @@ $("fileList").addEventListener("click", async event => {
   const openId = button.dataset.open;
   const downloadId = button.dataset.download;
   const deleteId = button.dataset.delete;
-
+const renameId = button.dataset.rename;
   if (openId !== undefined) {
     await openStoredFile(Number(openId));
   }
