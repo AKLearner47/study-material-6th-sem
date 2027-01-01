@@ -76,7 +76,43 @@ function updateFile(record) {
     request.onerror = () => reject(request.error);
   });
 }
+// ==========================================
+// RENAME FILE (APP DISPLAY NAME ONLY)
+// ==========================================
 
+async function renameStoredFile(id) {
+  const file = allFiles.find(item => item.id === id);
+  if (!file) return;
+
+  const currentName = file.customName || file.name;
+
+  const newName = prompt("Enter a new display name:", currentName);
+
+  if (newName === null) return;
+
+  const cleanedName = newName.trim();
+
+  if (!cleanedName) {
+    notify("Name cannot be empty.");
+    return;
+  }
+
+  file.customName = cleanedName;
+
+  try {
+    await updateFile(file);
+    await refreshFiles();
+
+    renderSubjectFiles();
+    renderHomeSearch();
+    renderRecentFiles();
+
+    notify("Document renamed successfully!");
+  } catch (error) {
+    console.error(error);
+    notify("Unable to rename document.");
+  }
+}
 function deleteFile(id) {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction("files", "readwrite");
