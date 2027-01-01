@@ -404,6 +404,9 @@ const renameId = button.dataset.rename;
       notify("File deleted");
     }
   }
+  if (renameId !== undefined) {
+  await renameStoredFile(Number(renameId));
+  }
 });
 
 async function openStoredFile(id) {
