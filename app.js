@@ -530,7 +530,7 @@ function renderHomeSearch() {
     item.style.marginBottom = "10px";
 
     const name = document.createElement("strong");
-    name.textContent = file.name;
+    name.textContent = file.customName || file.name;
 
     const subject = document.createElement("small");
     subject.textContent = SUBJECTS[file.subject] || file.subject;
